@@ -61,11 +61,11 @@
     }
     render('cmdsA', [
       '$d = (Get-ADDomain).DistinguishedName',
-      '$u = Get-ADUser -Filter \'City -eq "Paris"\'',
-      '$u | Set-ADUser -Enabled $false -ChangePasswordAtLogon $true',
-      '$u | Move-ADObject -TargetPath "OU=Paris,$d"'
+      '$u = Get-ADUser -Filter \'City -eq "Paris" -and SamAccountName -ne "ParisContractor"\' -Server DC1',
+      '$u | Set-ADUser -Enabled $false -ChangePasswordAtLogon $true -Server DC1',
+      '$u | Move-ADObject -TargetPath "OU=Paris,$d" -Server DC1'
     ]);
-    render('cmdsB', ['Get-ADUser -SearchBase "OU=Paris,$d" -Filter * | Select Name, Enabled']);
+    render('cmdsB', ['Get-ADUser -SearchBase "OU=Paris,$d" -Filter * -Server DC1 | Select-Object Name, Enabled, PasswordExpired']);
   </script>
 </body>
 </html>
