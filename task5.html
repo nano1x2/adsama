@@ -26,23 +26,29 @@
       <div class="bg-sky-600 text-white font-bold px-5 py-3">Task 5: Group Policy Security Settings (Run on DC1)</div>
       <div class="p-6 space-y-5 text-sm">
         <div>
-          <h2 class="font-bold text-base mb-2">A. Copy-Paste into PowerShell on DC1 (One Line at a Time)</h2>
+          <h2 class="font-bold text-base mb-2">A. Create &amp; Link GPO1 in PowerShell on DC1 (One Line at a Time)</h2>
           <div id="cmds5" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
         </div>
         <hr class="border-slate-200/80" />
         <div>
-          <h2 class="font-bold text-base mb-2">B. Set the 2 Security Policies Inside GPO1 (<code class="text-sky-700">gpmc.msc</code> on DC1)</h2>
-          <ol class="list-decimal pl-5 space-y-2">
+          <h2 class="font-bold text-base mb-2">B. Configure Security Settings in GUI (<code class="text-sky-700">gpmc.msc</code> on DC1)</h2>
+          <ol class="list-decimal pl-5 space-y-3">
             <li>Press <code class="bg-white px-1.5 py-0.5 rounded border">Win + R</code>, type <code class="bg-white px-1.5 py-0.5 rounded border">gpmc.msc</code>, and press <strong>Enter</strong>.</li>
-            <li>Expand <strong>Forest &rarr; Domains &rarr; [Your Domain] &rarr; Paris</strong> &rarr; right-click <strong>GPO1</strong> &rarr; click <strong>Edit...</strong>.</li>
-            <li><strong>Audit Unsuccessful Logon Events:</strong>
+            <li><strong>Deny Incoming NTLM Traffic (Default Domain Controllers Policy):</strong>
               <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
-                <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Advanced Audit Policy Configuration &rarr; Audit Policies &rarr; Logon/Logoff</strong>.</li>
-                <li>Double-click <strong>Audit Logon</strong> &rarr; check <strong>Configure the following audit events</strong> &rarr; check <strong>Failure</strong> (leave Success unchecked) &rarr; click <strong>OK</strong>.</li>
-                <li><em>Backup check:</em> Also go to <strong>Security Settings &rarr; Local Policies &rarr; Audit Policy</strong> &rarr; double-click <strong>Audit logon events</strong> &rarr; check <strong>Define these policy settings</strong> &rarr; check <strong>Failure</strong> &rarr; click <strong>OK</strong>.</li>
+                <li>Expand <strong>Forest &rarr; Domains &rarr; [Your Domain] &rarr; Domain Controllers</strong> &rarr; right-click <strong>Default Domain Controllers Policy</strong> &rarr; click <strong>Edit...</strong>.</li>
+                <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Local Policies &rarr; Security Options</strong>.</li>
+                <li>Double-click <strong>Network security: Restrict NTLM: Incoming NTLM traffic</strong> &rarr; check <strong>Define this policy setting</strong> &rarr; select <strong>Deny all accounts</strong> &rarr; click <strong>OK</strong>, then close the editor.</li>
               </ul>
             </li>
-            <li><strong>Deny Log On as a Service for Paris Admins:</strong>
+            <li><strong>Audit Unsuccessful Logon Events (GPO1):</strong>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                <li>Expand <strong>Paris</strong> &rarr; right-click <strong>GPO1</strong> &rarr; click <strong>Edit...</strong>.</li>
+                <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Advanced Audit Policy Configuration &rarr; Audit Policies &rarr; Logon/Logoff</strong>.</li>
+                <li>Double-click <strong>Audit Logon</strong> &rarr; check <strong>Configure the following audit events</strong> &rarr; check <strong>Failure</strong> (leave <em>Success</em> unchecked and leave legacy <em>Local Policies &rarr; Audit Policy</em> Not Defined) &rarr; click <strong>OK</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Deny Log On as a Service for Paris Admins (GPO1):</strong>
               <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
                 <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Local Policies &rarr; User Rights Assignment</strong>.</li>
                 <li>Double-click <strong>Deny log on as a service</strong> &rarr; check <strong>Define these policy settings</strong> &rarr; click <strong>Add User or Group...</strong> &rarr; click <strong>Browse...</strong> &rarr; type <code class="bg-white px-1.5 py-0.5 rounded border">Paris Admins</code> &rarr; click <strong>Check Names</strong> &rarr; click <strong>OK</strong> three times.</li>
@@ -66,7 +72,7 @@
 
     <div class="flex justify-between text-xs font-semibold">
       <a href="task4.html" class="glass px-4 py-2.5 rounded-xl hover:bg-white">&larr; Task 4</a>
-      <a href="index.html" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl hover:bg-emerald-700">Back to Home &#10003;</a>
+      <a href="index.html" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl hover:bg-emerald-700">Back to Home ✓</a>
     </div>
   </main>
 
@@ -88,8 +94,7 @@
     }
     render('cmds5', [
       '$d = (Get-ADDomain).DistinguishedName',
-      'Set-GPRegistryValue -Name "Default Domain Controllers Policy" -Key "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0" -ValueName "RestrictReceivingNTLMTraffic" -Type DWord -Value 2',
-      'New-GPO -Name "GPO1" | New-GPLink -Target "OU=Paris,$d"'
+      'New-GPO -Name "GPO1" -Server DC1 | New-GPLink -Target "OU=Paris,$d" -Server DC1'
     ], 'bg-sky-600 hover:bg-sky-700');
     render('cmdsFinal', ['repadmin /syncall /AdeP', 'gpupdate /force'], 'bg-emerald-600 hover:bg-emerald-700');
   </script>
