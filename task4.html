@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 4 — Password Policies &amp; AD Recycle Bin</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body { background: radial-gradient(circle at 15% 15%, #bae6fd 0%, transparent 45%), radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%), #f1f5f9; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+  </style>
+</head>
+<body class="py-8 px-4 text-slate-900">
+  <main class="max-w-4xl mx-auto space-y-6">
+    <nav class="glass rounded-2xl p-3 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Home &amp; Rules</a>
+      <a href="task1.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 1</a>
+      <a href="task2.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 2</a>
+      <a href="task3.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 3</a>
+      <a href="task4.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Task 4</a>
+      <a href="task5.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 5 &amp; Checklist</a>
+    </nav>
+
+    <section class="glass rounded-2xl overflow-hidden">
+      <div class="bg-sky-600 text-white font-bold px-5 py-3">Task 4: Password Policies &amp; AD Recycle Bin (Run on DC1)</div>
+      <div class="p-6 space-y-4 text-sm">
+        <h2 class="font-bold text-base">Copy-Paste into PowerShell on DC1 (One Line at a Time)</h2>
+        <div id="cmds" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
+        <p class="text-xs italic text-slate-700">Silent output or <code class="not-italic font-semibold">{}</code> means the command succeeded. Verify lengths in Email 4 (12 and 16), then click <strong>Mark as completed</strong> on Email 4.</p>
+      </div>
+    </section>
+
+    <div class="flex justify-between text-xs font-semibold">
+      <a href="task3.html" class="glass px-4 py-2.5 rounded-xl hover:bg-white">&larr; Task 3</a>
+      <a href="task5.html" class="bg-sky-600 text-white px-4 py-2.5 rounded-xl hover:bg-sky-700">Next: Task 5 &amp; Checklist &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    const list = [
+      '$dns = (Get-ADDomain).DNSRoot',
+      'Set-ADDefaultDomainPasswordPolicy -Identity $dns -MinPasswordLength 12',
+      'New-ADFineGrainedPasswordPolicy -Name "AdminPSO" -Precedence 1 -MinPasswordLength 16',
+      'Add-ADFineGrainedPasswordPolicySubject -Identity "AdminPSO" -Subjects "Domain Admins"',
+      'Enable-ADOptionalFeature -Identity "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target $dns -Confirm: $false'
+    ];
+    const box = document.getElementById('cmds');
+    list.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5';
+      const code = document.createElement('code');
+      code.className = 'text-xs font-mono overflow-x-auto whitespace-nowrap';
+      code.textContent = c;
+      const btn = document.createElement('button');
+      btn.className = 'shrink-0 px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold';
+      btn.textContent = 'Copy';
+      btn.onclick = () => { navigator.clipboard.writeText(c); btn.textContent = 'Copied!'; btn.classList.replace('bg-sky-600','bg-emerald-600'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.replace('bg-emerald-600','bg-sky-600'); }, 1200); };
+      row.append(code, btn); box.appendChild(row);
+    });
+  </script>
+</body>
+</html>
