@@ -23,10 +23,17 @@
 
     <section class="glass rounded-2xl overflow-hidden">
       <div class="bg-sky-600 text-white font-bold px-5 py-3">Task 4: Password Policies &amp; AD Recycle Bin (Run on DC1)</div>
-      <div class="p-6 space-y-4 text-sm">
-        <h2 class="font-bold text-base">Copy-Paste into PowerShell on DC1 (One Line at a Time)</h2>
-        <div id="cmds" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
-        <p class="text-xs italic text-slate-700">Silent output or <code class="not-italic font-semibold">{}</code> means the command succeeded. Verify lengths in Email 4 (12 and 16), then click <strong>Mark as completed</strong> on Email 4.</p>
+      <div class="p-6 space-y-5 text-sm">
+        <div>
+          <h2 class="font-bold text-base mb-2">A. Copy-Paste into PowerShell on DC1 (One Line at a Time)</h2>
+          <div id="cmdsA" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
+        </div>
+        <hr class="border-slate-200/80" />
+        <div>
+          <h2 class="font-bold text-base mb-2">B. Verify Policies &amp; Recycle Bin</h2>
+          <div id="cmdsB" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
+          <p class="text-xs italic text-slate-700 mt-3">Confirm Domain Policy shows <code class="not-italic font-semibold">12</code>, <code class="not-italic font-semibold">AdminPSO</code> shows <code class="not-italic font-semibold">16</code> applied to <code class="not-italic font-semibold">Domain Admins</code>, and Recycle Bin shows <code class="not-italic font-semibold">EnabledScopes</code> populated. Click <strong>Mark as completed</strong> on Email 4.</p>
+        </div>
       </div>
     </section>
 
@@ -37,26 +44,33 @@
   </main>
 
   <script>
-    const list = [
+    function render(id, arr) {
+      const box = document.getElementById(id);
+      arr.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5';
+        const code = document.createElement('code');
+        code.className = 'text-xs font-mono overflow-x-auto whitespace-nowrap';
+        code.textContent = c;
+        const btn = document.createElement('button');
+        btn.className = 'shrink-0 px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold';
+        btn.textContent = 'Copy';
+        btn.onclick = () => { navigator.clipboard.writeText(c); btn.textContent = 'Copied!'; btn.classList.replace('bg-sky-600','bg-emerald-600'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.replace('bg-emerald-600','bg-sky-600'); }, 1200); };
+        row.append(code, btn); box.appendChild(row);
+      });
+    }
+    render('cmdsA', [
       '$dns = (Get-ADDomain).DNSRoot',
-      'Set-ADDefaultDomainPasswordPolicy -Identity $dns -MinPasswordLength 12',
-      'New-ADFineGrainedPasswordPolicy -Name "AdminPSO" -Precedence 1 -MinPasswordLength 16',
-      'Add-ADFineGrainedPasswordPolicySubject -Identity "AdminPSO" -Subjects "Domain Admins"',
-      'Enable-ADOptionalFeature -Identity "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target $dns -Confirm: $false'
-    ];
-    const box = document.getElementById('cmds');
-    list.forEach(c => {
-      const row = document.createElement('div');
-      row.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5';
-      const code = document.createElement('code');
-      code.className = 'text-xs font-mono overflow-x-auto whitespace-nowrap';
-      code.textContent = c;
-      const btn = document.createElement('button');
-      btn.className = 'shrink-0 px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold';
-      btn.textContent = 'Copy';
-      btn.onclick = () => { navigator.clipboard.writeText(c); btn.textContent = 'Copied!'; btn.classList.replace('bg-sky-600','bg-emerald-600'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.replace('bg-emerald-600','bg-sky-600'); }, 1200); };
-      row.append(code, btn); box.appendChild(row);
-    });
+      'Set-ADDefaultDomainPasswordPolicy -Identity $dns -MinPasswordLength 12 -Server DC1',
+      'New-ADFineGrainedPasswordPolicy -Name "AdminPSO" -Precedence 1 -MinPasswordLength 16 -Server DC1',
+      'Add-ADFineGrainedPasswordPolicySubject -Identity "AdminPSO" -Subjects "Domain Admins" -Server DC1',
+      'Enable-ADOptionalFeature -Identity "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target $dns -Server DC1 -Confirm:$false'
+    ]);
+    render('cmdsB', [
+      'Get-ADDefaultDomainPasswordPolicy -Server DC1 | Select-Object MinPasswordLength',
+      'Get-ADFineGrainedPasswordPolicy -Identity "AdminPSO" -Server DC1 | Select-Object Name, MinPasswordLength, AppliesTo',
+      'Get-ADOptionalFeature -Filter \'Name -like "Recycle Bin*"\' -Server DC1 | Select-Object Name, EnabledScopes'
+    ]);
   </script>
 </body>
 </html>
