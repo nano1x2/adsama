@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AD DS Lab Guide — Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body { background: radial-gradient(circle at 15% 15%, #bae6fd 0%, transparent 45%), radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%), #f1f5f9; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+  </style>
+</head>
+<body class="py-8 px-4 text-slate-900">
+  <main class="max-w-4xl mx-auto space-y-6">
+    <nav class="glass rounded-2xl p-3 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Home &amp; Rules</a>
+      <a href="task1.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 1</a>
+      <a href="task2.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 2</a>
+      <a href="task3.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 3</a>
+      <a href="task4.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 4</a>
+      <a href="task5.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 5 &amp; Checklist</a>
+    </nav>
+
+    <header class="glass rounded-2xl p-6">
+      <h1 class="text-2xl font-bold">Microsoft Applied Skills: Administer Active Directory Domain Services</h1>
+      <p class="text-slate-600 text-sm mt-1">Domain-Agnostic Copy-Paste &amp; GUI Master Solution Guide (All 5 Lab Tasks)</p>
+    </header>
+
+    <section class="glass rounded-2xl p-6 space-y-3 bg-sky-50/70">
+      <h2 class="font-bold text-sky-800">Essential Lab Rules &amp; Copy-Paste Instructions:</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm">
+        <li><strong>Work on DC1:</strong> Run all commands and consoles on <strong>DC1</strong> (except promoting DC2 in Task 1). DC1 holds the PDC Emulator role where GPOs and password policies are graded.</li>
+        <li><strong>How to Paste into the VM:</strong> Use the lab's top-left menu icon (<strong>&#8801;</strong>) &rarr; <strong>Type Text</strong>, paste <strong>one line at a time</strong> into PowerShell (Run as Administrator), and click <strong>Type</strong>.</li>
+        <li><strong>Automatic Domain Detection:</strong> PowerShell variables (<code class="text-sky-700 font-mono">$d</code> and <code class="text-sky-700 font-mono">$dns</code>) automatically pull your lab's exact domain name (e.g., <code class="font-mono">contoso.com</code> or <code class="font-mono">cortoso.com</code>) so paths never fail.</li>
+        <li><strong>Verify Email Details:</strong> Quickly glance at each lab email to confirm values (subnet IPs, expiration dates, or password lengths) match before executing.</li>
+      </ul>
+    </section>
+
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <a href="task1.html" class="glass rounded-2xl p-5 hover:border-sky-400 transition block">
+        <span class="text-xs font-bold text-sky-600">TASK 1</span>
+        <h3 class="font-bold text-base mt-0.5">Configure AD Topology &rarr;</h3>
+        <p class="text-slate-600 text-xs mt-1">Promote DC2, London/Paris Sites &amp; Subnets</p>
+      </a>
+      <a href="task2.html" class="glass rounded-2xl p-5 hover:border-sky-400 transition block">
+        <span class="text-xs font-bold text-sky-600">TASK 2</span>
+        <h3 class="font-bold text-base mt-0.5">Create Paris Objects &amp; Delegate &rarr;</h3>
+        <p class="text-slate-600 text-xs mt-1">OU, Group, ParisContractor &amp; Password Control</p>
+      </a>
+      <a href="task3.html" class="glass rounded-2xl p-5 hover:border-sky-400 transition block">
+        <span class="text-xs font-bold text-sky-600">TASK 3</span>
+        <h3 class="font-bold text-base mt-0.5">Move &amp; Disable Paris Users &rarr;</h3>
+        <p class="text-slate-600 text-xs mt-1">Filter City -eq "Paris", Disable &amp; Verify</p>
+      </a>
+      <a href="task4.html" class="glass rounded-2xl p-5 hover:border-sky-400 transition block">
+        <span class="text-xs font-bold text-sky-600">TASK 4</span>
+        <h3 class="font-bold text-base mt-0.5">Password Policies &amp; Recycle Bin &rarr;</h3>
+        <p class="text-slate-600 text-xs mt-1">Default Policy (12), AdminPSO (16) &amp; AD Recycle Bin</p>
+      </a>
+      <a href="task5.html" class="glass rounded-2xl p-5 hover:border-sky-400 transition block sm:col-span-2">
+        <span class="text-xs font-bold text-sky-600">TASK 5 &amp; FINAL SYNC</span>
+        <h3 class="font-bold text-base mt-0.5">Group Policy Security Settings &amp; Final Checklist &rarr;</h3>
+        <p class="text-slate-600 text-xs mt-1">NTLM Restriction, GPO1 Audit/User Rights, repadmin &amp; gpupdate</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
