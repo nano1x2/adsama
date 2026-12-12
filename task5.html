@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 5 &amp; Final Checklist</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body { background: radial-gradient(circle at 15% 15%, #bae6fd 0%, transparent 45%), radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%), #f1f5f9; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+  </style>
+</head>
+<body class="py-8 px-4 text-slate-900">
+  <main class="max-w-4xl mx-auto space-y-6">
+    <nav class="glass rounded-2xl p-3 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Home &amp; Rules</a>
+      <a href="task1.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 1</a>
+      <a href="task2.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 2</a>
+      <a href="task3.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 3</a>
+      <a href="task4.html" class="px-3 py-1.5 rounded-lg hover:bg-white/80">Task 4</a>
+      <a href="task5.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Task 5 &amp; Checklist</a>
+    </nav>
+
+    <!-- Task 5 -->
+    <section class="glass rounded-2xl overflow-hidden">
+      <div class="bg-sky-600 text-white font-bold px-5 py-3">Task 5: Group Policy Security Settings (Run on DC1)</div>
+      <div class="p-6 space-y-5 text-sm">
+        <div>
+          <h2 class="font-bold text-base mb-2">A. Copy-Paste into PowerShell on DC1 (One Line at a Time)</h2>
+          <div id="cmds5" class="space-y-2 bg-slate-50/80 p-3 rounded-xl border-l-4 border-sky-600"></div>
+        </div>
+        <hr class="border-slate-200/80" />
+        <div>
+          <h2 class="font-bold text-base mb-2">B. Set the 2 Security Policies Inside GPO1 (<code class="text-sky-700">gpmc.msc</code> on DC1)</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Press <code class="bg-white px-1.5 py-0.5 rounded border">Win + R</code>, type <code class="bg-white px-1.5 py-0.5 rounded border">gpmc.msc</code>, and press <strong>Enter</strong>.</li>
+            <li>Expand <strong>Forest &rarr; Domains &rarr; [Your Domain] &rarr; Paris</strong> &rarr; right-click <strong>GPO1</strong> &rarr; click <strong>Edit...</strong>.</li>
+            <li><strong>Audit Unsuccessful Logon Events:</strong>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Advanced Audit Policy Configuration &rarr; Audit Policies &rarr; Logon/Logoff</strong>.</li>
+                <li>Double-click <strong>Audit Logon</strong> &rarr; check <strong>Configure the following audit events</strong> &rarr; check <strong>Failure</strong> (leave Success unchecked) &rarr; click <strong>OK</strong>.</li>
+                <li><em>Backup check:</em> Also go to <strong>Security Settings &rarr; Local Policies &rarr; Audit Policy</strong> &rarr; double-click <strong>Audit logon events</strong> &rarr; check <strong>Define these policy settings</strong> &rarr; check <strong>Failure</strong> &rarr; click <strong>OK</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Deny Log On as a Service for Paris Admins:</strong>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Local Policies &rarr; User Rights Assignment</strong>.</li>
+                <li>Double-click <strong>Deny log on as a service</strong> &rarr; check <strong>Define these policy settings</strong> &rarr; click <strong>Add User or Group...</strong> &rarr; click <strong>Browse...</strong> &rarr; type <code class="bg-white px-1.5 py-0.5 rounded border">Paris Admins</code> &rarr; click <strong>Check Names</strong> &rarr; click <strong>OK</strong> three times.</li>
+              </ul>
+            </li>
+            <li>Close the Group Policy Management Editor and click <strong>Mark as completed</strong> on Email 5.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Checklist -->
+    <section class="glass rounded-2xl p-6 space-y-3 bg-emerald-50/75 border-emerald-200">
+      <h2 class="font-bold text-base text-emerald-800">Final Verification &amp; Submission Checklist (Run on DC1)</h2>
+      <div id="cmdsFinal" class="space-y-2 bg-white/80 p-3 rounded-xl border-l-4 border-emerald-600"></div>
+      <ol class="list-decimal pl-5 space-y-1 text-sm">
+        <li>Confirm all 5 project emails show green <strong>Completed</strong> checkmarks and read the final CTO email.</li>
+        <li>Click the lab's <strong>Submit</strong> (or <strong>End Lab</strong>) button before the 2-hour timer expires.</li>
+      </ol>
+    </section>
+
+    <div class="flex justify-between text-xs font-semibold">
+      <a href="task4.html" class="glass px-4 py-2.5 rounded-xl hover:bg-white">&larr; Task 4</a>
+      <a href="index.html" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl hover:bg-emerald-700">Back to Home &#10003;</a>
+    </div>
+  </main>
+
+  <script>
+    function render(id, arr, color) {
+      const box = document.getElementById(id);
+      arr.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5';
+        const code = document.createElement('code');
+        code.className = 'text-xs font-mono overflow-x-auto whitespace-nowrap';
+        code.textContent = c;
+        const btn = document.createElement('button');
+        btn.className = `shrink-0 px-2.5 py-1 rounded ${color} text-white text-xs font-semibold`;
+        btn.textContent = 'Copy';
+        btn.onclick = () => { navigator.clipboard.writeText(c); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1200); };
+        row.append(code, btn); box.appendChild(row);
+      });
+    }
+    render('cmds5', [
+      '$d = (Get-ADDomain).DistinguishedName',
+      'Set-GPRegistryValue -Name "Default Domain Controllers Policy" -Key "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\MSV1_0" -ValueName "RestrictReceivingNTLMTraffic" -Type DWord -Value 2',
+      'New-GPO -Name "GPO1" | New-GPLink -Target "OU=Paris,$d"'
+    ], 'bg-sky-600 hover:bg-sky-700');
+    render('cmdsFinal', ['repadmin /syncall /AdeP', 'gpupdate /force'], 'bg-emerald-600 hover:bg-emerald-700');
+  </script>
+</body>
+</html>
