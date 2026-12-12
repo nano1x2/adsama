@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Task 5 &amp; Final Checklist</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     body { background: radial-gradient(circle at 15% 15%, #bae6fd 0%, transparent 45%), radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%), #f1f5f9; min-height: 100vh; }
     .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
@@ -34,11 +34,11 @@
           <h2 class="font-bold text-base mb-2">B. Configure Security Settings in GUI (<code class="text-sky-700">gpmc.msc</code> on DC1)</h2>
           <ol class="list-decimal pl-5 space-y-3">
             <li>Press <code class="bg-white px-1.5 py-0.5 rounded border">Win + R</code>, type <code class="bg-white px-1.5 py-0.5 rounded border">gpmc.msc</code>, and press <strong>Enter</strong>.</li>
-            <li><strong>Deny Incoming NTLM Traffic (Default Domain Controllers Policy):</strong>
+            <li><strong>Deny Domain NTLM Authentication (Default Domain Controllers Policy):</strong>
               <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
                 <li>Expand <strong>Forest &rarr; Domains &rarr; [Your Domain] &rarr; Domain Controllers</strong> &rarr; right-click <strong>Default Domain Controllers Policy</strong> &rarr; click <strong>Edit...</strong>.</li>
                 <li>Navigate to <strong>Computer Configuration &rarr; Policies &rarr; Windows Settings &rarr; Security Settings &rarr; Local Policies &rarr; Security Options</strong>.</li>
-                <li>Double-click <strong>Network security: Restrict NTLM: Incoming NTLM traffic</strong> &rarr; check <strong>Define this policy setting</strong> &rarr; select <strong>Deny all accounts</strong> &rarr; click <strong>OK</strong>, then close the editor.</li>
+                <li>Double-click <strong>Network security: Restrict NTLM: NTLM authentication in this domain</strong> &rarr; check <strong>Define this policy setting</strong> &rarr; select <strong>Deny all</strong> &rarr; click <strong>OK</strong>, then close the editor.</li>
               </ul>
             </li>
             <li><strong>Audit Unsuccessful Logon Events (GPO1):</strong>
